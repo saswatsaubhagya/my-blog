@@ -36,7 +36,7 @@ layout: default
         <!-- Reading Time -->
         <div class="reading-time">
           <i class="fas fa-clock"></i>
-          {{ content | number_of_words | divided_by: 200 | round }} min read
+          {{ content | strip_html | number_of_words | plus: 199 | divided_by: 200 }} min read
         </div>
       </div>
     </div>

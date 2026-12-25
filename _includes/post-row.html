@@ -1,0 +1,22 @@
+{% assign topic = post.categories | first %}
+{% case topic %}
+  {% when 'Architecture' %}{% assign icon = 'layer-group' %}
+  {% when 'Automation' %}{% assign icon = 'diagram-project' %}
+  {% when 'AI' %}{% assign icon = 'wand-magic-sparkles' %}
+  {% when 'Flutter' %}{% assign icon = 'mobile-screen' %}
+  {% else %}{% assign icon = 'code' %}
+{% endcase %}
+<article class="entry">
+  <a href="{{ post.url | relative_url }}">
+    <span class="tile"><i class="fas fa-{{ icon }}"></i></span>
+    <div>
+      <div class="meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+        <span>{{ post.content | strip_html | number_of_words | plus: 199 | divided_by: 200 }} min read</span>
+        {% if topic %}<span>{{ topic | escape }}</span>{% endif %}
+      </div>
+      <h3>{{ post.title | escape }}</h3>
+    </div>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+</article>
